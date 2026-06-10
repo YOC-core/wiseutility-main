@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/wiseutilityco/public_html/staging/
+    - /bin/cp -R images $DEPLOYPATH
