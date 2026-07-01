@@ -34,6 +34,7 @@ const ComparisonForm = ({ onBack, mode = "default" }: ComparisonFormProps) => {
       email: "",
       areYouInContract: "",
       postCode: "",
+      category: "",
     },
   });
 
@@ -118,123 +119,148 @@ const ComparisonForm = ({ onBack, mode = "default" }: ComparisonFormProps) => {
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
-                {/* Left column */}
-                <div className="flex flex-col gap-4">
-                  <FormField
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Full Name *</FormLabel>
-                        <FormControl>
-                          <Input placeholder="Enter your full name" {...field} className="w-full" />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="phone"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Phone Number *</FormLabel>
-                        <FormControl>
-                          <Input type="tel" placeholder="Enter your phone number" {...field} className="w-full" />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="email"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Email *</FormLabel>
-                        <FormControl>
-                          <Input type="email" placeholder="Enter your email" {...field} className="w-full" />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="postCode"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Post Code *</FormLabel>
-                        <FormControl>
-                          <Input placeholder="Enter your Post Code" {...field} className="w-full" />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
+                {/* Row 1 */}
+                <FormField
+                  control={form.control}
+                  name="name"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Full Name *</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Enter your full name" {...field} className="w-full" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="company"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Company Name</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Enter your company name (optional)" {...field} className="w-full" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
 
-                {/* Right column */}
-                <div className="flex flex-col gap-4">
-                  <FormField
-                    control={form.control}
-                    name="company"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Company Name</FormLabel>
-                        <FormControl>
-                          <Input placeholder="Enter your company name (optional)" {...field} className="w-full" />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="currentSupplier"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Current Supplier *</FormLabel>
-                        <FormControl>
-                          <select
-                            {...field}
-                            className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-green-600 focus:border-transparent bg-background"
-                          >
-                            <option value="">Select your current supplier</option>
-                            <option value="british-gas">British Gas</option>
-                            <option value="edf-energy">EDF Energy</option>
-                            <option value="eon">E.ON</option>
-                            <option value="sse">SSE</option>
-                            <option value="scottish-power">Scottish Power</option>
-                            <option value="npower">Npower</option>
-                            <option value="other">Other</option>
-                          </select>
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="areYouInContract"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Are You In Contract? *</FormLabel>
-                        <FormControl>
-                          <select
-                            {...field}
-                            className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-green-600 focus:border-transparent bg-background"
-                          >
-                            <option value="">Select an option</option>
-                            <option value="yes">Yes</option>
-                            <option value="no">No</option>
-                          </select>
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
+                {/* Row 2 */}
+                <FormField
+                  control={form.control}
+                  name="phone"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Phone Number *</FormLabel>
+                      <FormControl>
+                        <Input type="tel" placeholder="Enter your phone number" {...field} className="w-full" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="currentSupplier"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Current Supplier *</FormLabel>
+                      <FormControl>
+                        <select
+                          {...field}
+                          className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-green-600 focus:border-transparent bg-background"
+                        >
+                          <option value="">Select your current supplier</option>
+                          <option value="british-gas">British Gas</option>
+                          <option value="edf-energy">EDF Energy</option>
+                          <option value="eon">E.ON</option>
+                          <option value="sse">SSE</option>
+                          <option value="scottish-power">Scottish Power</option>
+                          <option value="npower">Npower</option>
+                          <option value="other">Other</option>
+                        </select>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* Row 3 */}
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Email *</FormLabel>
+                      <FormControl>
+                        <Input type="email" placeholder="Enter your email" {...field} className="w-full" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="areYouInContract"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Are You In Contract? *</FormLabel>
+                      <FormControl>
+                        <select
+                          {...field}
+                          className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-green-600 focus:border-transparent bg-background"
+                        >
+                          <option value="">Select an option</option>
+                          <option value="yes">Yes</option>
+                          <option value="no">No</option>
+                        </select>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* Row 4 */}
+                <FormField
+                  control={form.control}
+                  name="postCode"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Post Code *</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Enter your Post Code" {...field} className="w-full" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="category"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Category *</FormLabel>
+                      <FormControl>
+                        <select
+                          {...field}
+                          className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-green-600 focus:border-transparent bg-background"
+                        >
+                          <option value="">Select a category</option>
+                          <option value="energy">Energy</option>
+                          <option value="gas-electric">Gas &amp; Electric</option>
+                          <option value="business-energy">Business Energy</option>
+                          <option value="waste">Waste</option>
+                          <option value="water">Water</option>
+                          <option value="business-insurance">Business Insurance</option>
+                          <option value="telecoms">Telecoms</option>
+                        </select>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
 
                 {/* Submit — full width */}
                 <div className="col-span-1 sm:col-span-2">

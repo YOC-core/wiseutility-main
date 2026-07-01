@@ -8,14 +8,42 @@ const WhatsAppIcon = () => (
 );
 import { Link } from "react-router-dom";
 
-const brands = [
-  "Pepe's", "KFC", "Shah's", "Amigos", "Creams", "Treatz",
-  "Steakout", "Mak Halal", "Sunrise Radio", "Madhu's"
+const clients = [
+  { src: "/amigos.jpg", alt: "Amigos" },
+  { src: "/creams.jpg", alt: "Creams" },
+  { src: "/kfc.jpg", alt: "KFC" },
+  { src: "/madhu.jpg", alt: "Madhu's" },
+  { src: "/makhalal.jpg", alt: "Mak Halal" },
+  { src: "/pepe.jpg", alt: "Pepe's" },
+  { src: "/shah.jpg", alt: "Shah's" },
+  { src: "/steakout.jpg", alt: "Steakout" },
+  { src: "/treets.jpg", alt: "Treatz" },
 ];
 
 const Footer = () => {
   return (
-    <footer className="bg-gray-900 text-white">
+    <>
+      {/* Our Valued Clients Carousel */}
+      <section className="bg-white py-12 border-t border-gray-100">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center">
+          <h2 className="text-2xl lg:text-3xl font-bold text-foreground">Our Valued Clients</h2>
+        </div>
+        <div className="overflow-hidden relative">
+          <div className="flex animate-marquee" style={{ width: "max-content" }}>
+            {[...clients, ...clients].map((client, i) => (
+              <div key={i} className="flex-shrink-0 mx-8 w-44 h-32 flex items-center justify-center">
+                <img
+                  src={client.src}
+                  alt={client.alt}
+                  className="max-h-28 max-w-full object-contain"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <footer className="bg-gray-900 text-white">
       {/* Brands strip */}
       {/* <div className="border-b border-gray-800 py-6">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -120,7 +148,7 @@ const Footer = () => {
               <li><Link to="/energy" className="hover:text-green-400 transition-colors">Energy Comparison</Link></li>
               <li><Link to="/gas-electric" className="hover:text-green-400 transition-colors">Gas &amp; Electric</Link></li>
               <li><Link to="/business" className="hover:text-green-400 transition-colors">Business Energy</Link></li>
-              <li><Link to="/energy" className="hover:text-green-400 transition-colors">Bill Calculator</Link></li>
+              {/* <li><Link to="/energy" className="hover:text-green-400 transition-colors">Bill Calculator</Link></li> */}
             </ul>
           </div>
 
@@ -159,6 +187,7 @@ const Footer = () => {
         </div>
       </div>
     </footer>
+    </>
   );
 };
 

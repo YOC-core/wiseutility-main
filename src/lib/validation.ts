@@ -52,6 +52,13 @@ export const comparisonFormSchema = z.object({
     .min(1, "Post code is required")
     .regex(/^[A-Za-z0-9\s]+$/, "Please enter a valid UK post code")
     .transform(sanitizeInput),
+
+  category: z.string()
+    .min(1, "Please select a category")
+    .refine((val) => [
+      'energy', 'gas-electric', 'business-energy',
+      'waste', 'water', 'business-insurance', 'telecoms'
+    ].includes(val), "Please select a valid category"),
 });
 
 export type ComparisonFormData = z.infer<typeof comparisonFormSchema>;
